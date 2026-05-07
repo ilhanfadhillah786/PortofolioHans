@@ -45,6 +45,50 @@
 
         .font-mono { font-family: 'JetBrains Mono', monospace; }
         
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #050507;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0.8s;
+        }
+
+        .loader-line {
+            width: 200px;
+            height: 2px;
+            background: rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loader-line::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #3b82f6;
+            box-shadow: 0 0 15px #3b82f6;
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
         /* Background & Text Animations */
         @keyframes shimmer {
             0% { background-position: -200% center; }
@@ -115,12 +159,27 @@
             transform: translateX(100%);
         }
 
+        /* Scroll Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Metric Bar Animation */
         @keyframes growWidth {
             from { width: 0; }
             to { width: var(--target-width); }
         }
         .metric-fill {
+            width: 0; /* Initial state for observer */
+        }
+        .active .metric-fill {
             animation: growWidth 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
         }
 
@@ -128,6 +187,19 @@
     </style>
 </head>
 <body class="selection:bg-blue-500/30">
+    <!-- Preloader Section -->
+    <div id="preloader">
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-12 h-12 rounded bg-blue-600 flex items-center justify-center font-mono font-bold text-white shadow-[0_0_30px_rgba(37,99,235,0.6)] text-xl animate-pulse">I</div>
+            <div class="text-center space-y-1">
+                <div class="text-[11px] font-mono text-blue-400 uppercase tracking-[0.3em] font-bold">Initializing System...</div>
+                <div class="text-xl font-black text-white uppercase tracking-tighter italic">Welcome to My Portfolio</div>
+            </div>
+            <div class="loader-line"></div>
+            <div id="loading-status" class="text-[9px] font-mono text-slate-500 uppercase mt-2">Loading core_modules... 0%</div>
+        </div>
+    </div>
+
     <div id="cursor" class="cursor-glow"></div>
     <div class="fixed inset-0 pointer-events-none z-[100] scan-line-effect opacity-10"></div>
 
@@ -137,12 +209,12 @@
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-mono font-bold text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] text-sm">I</div>
                 <div class="hidden sm:block">
-                    <div class="text-[10px] font-mono leading-none text-blue-500 uppercase">SYS_CORE</div>
-                    <div class="text-xs font-bold tracking-wider uppercase text-white">Ilhan Surya F.</div>
+                    <div class="text-[11px] font-mono leading-none text-blue-400 uppercase font-bold">SYS_CORE</div>
+                    <div class="text-sm font-bold tracking-wider uppercase text-white">Ilhan Surya Fadhillah</div>
                 </div>
             </div>
             <div class="flex items-center gap-6">
-                <div class="hidden md:flex gap-8 text-[10px] font-mono uppercase tracking-widest text-slate-500">
+                <div class="hidden md:flex gap-8 text-xs font-mono uppercase tracking-widest text-slate-300">
                     <a href="#engineering" class="hover:text-blue-500 transition-colors">Experience</a>
                     <a href="#leadership" class="hover:text-blue-500 transition-colors">Org</a>
                     <a href="#skills" class="hover:text-blue-500 transition-colors">Skill</a>
@@ -159,7 +231,7 @@
     <main class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-20">
         <!-- Progress Header -->
         <div class="mb-12">
-            <div class="flex justify-between text-[10px] font-mono mb-2 tracking-tighter text-blue-500">
+            <div class="flex justify-between text-xs font-mono mb-2 tracking-tight text-blue-400 font-bold">
                 <span>TERMINAL_ACTIVE: STABLE</span>
                 <span>SYSTEM_STATUS: ALL_SYSTEMS_GO</span>
             </div>
@@ -169,10 +241,10 @@
         </div>
 
         <!-- Hero Section -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-32 items-center">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-32 items-center reveal">
             <div class="lg:col-span-7 space-y-8">
-                <div class="inline-flex items-center gap-2 px-3 py-1 text-[10px] font-mono rounded border bg-blue-500/10 border-blue-500/20 text-blue-400">
-                    <i data-lucide="terminal" class="w-3 h-3"></i> UID: ILHAN_SURYA_2026
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-mono rounded border bg-blue-500/10 border-blue-500/30 text-blue-300 font-bold">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i> UID: ILHAN_SURYA_2026
                 </div>
                 
                 <div class="relative group cursor-default">
@@ -185,7 +257,7 @@
                     </h1>
                 </div>
 
-                <p class="text-lg max-w-xl font-light leading-relaxed border-l-2 pl-6 text-slate-400 border-blue-600/30">
+                <p class="text-lg max-w-xl font-light leading-relaxed border-l-2 pl-6 text-slate-300 border-blue-600/30">
                     Lulusan Teknik Industri UMS dengan keahlian dalam optimasi manufaktur, penjaminan kualitas (QA/QC), dan perbaikan berkelanjutan berbasis data menggunakan standar ISO 9001:2015, SNI, dan TKDN.
                 </p>
                 
@@ -196,7 +268,6 @@
                     <a href="https://wa.me/6285648531884" target="_blank" class="px-6 py-3 bg-emerald-600 text-white font-bold rounded flex items-center gap-3 hover:bg-emerald-500 transition-all text-xs tracking-widest uppercase shadow-lg shadow-emerald-500/10">
                         WhatsApp <i data-lucide="message-circle" class="w-4 h-4"></i>
                     </a>
-                    <!-- LinkedIn Button with Icon -->
                     <a href="https://www.linkedin.com/in/Ilhanfadhillah" target="_blank" class="px-6 py-3 bg-[#0077B5] text-white font-bold rounded flex items-center gap-3 hover:bg-[#005a8d] transition-all text-xs tracking-widest uppercase shadow-lg shadow-blue-900/30">
                         LinkedIn <i data-lucide="linkedin" class="w-4 h-4"></i>
                     </a>
@@ -209,12 +280,12 @@
                     <div class="absolute inset-0 pointer-events-none">
                         <div class="w-full h-[100px] bg-gradient-to-b from-transparent via-blue-500/5 to-transparent animate-[scanline_4s_linear_infinite]"></div>
                     </div>
-                    <h3 class="text-xs font-mono mb-8 uppercase tracking-widest text-blue-500">Operational Excellence Metrics</h3>
+                    <h3 class="text-xs font-mono mb-8 uppercase tracking-widest text-blue-400 font-bold">Operational Excellence Metrics</h3>
                     <div class="space-y-6 relative z-10">
                         <!-- Metric 1: Efficiency -->
                         <div class="space-y-2 group/metric">
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] font-mono uppercase text-slate-500 group-hover/metric:text-blue-400 transition-colors">Efficiency Boost</span>
+                                <span class="text-xs font-mono uppercase text-slate-400 group-hover/metric:text-blue-400 transition-colors font-bold">Efficiency Boost</span>
                                 <span class="text-2xl font-black text-white">20%</span>
                             </div>
                             <div class="h-[6px] w-full bg-white/5 rounded-full overflow-hidden">
@@ -224,7 +295,7 @@
                         <!-- Metric 2: PT INKA -->
                         <div class="space-y-2 group/metric">
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] font-mono uppercase text-slate-500 group-hover/metric:text-blue-400 transition-colors">Defect Reduction (PT INKA)</span>
+                                <span class="text-xs font-mono uppercase text-slate-400 group-hover/metric:text-blue-400 transition-colors font-bold">Defect Reduction (PT INKA)</span>
                                 <span class="text-2xl font-black text-white">19%</span>
                             </div>
                             <div class="h-[6px] w-full bg-white/5 rounded-full overflow-hidden">
@@ -234,7 +305,7 @@
                         <!-- Metric 3: Sinar Semesta -->
                         <div class="space-y-2 group/metric">
                             <div class="flex justify-between items-end">
-                                <span class="text-[10px] font-mono uppercase text-slate-500 group-hover/metric:text-blue-400 transition-colors">Defect Detection (Sinar Semesta)</span>
+                                <span class="text-xs font-mono uppercase text-slate-400 group-hover/metric:text-blue-400 transition-colors font-bold">Defect Detection (Sinar Semesta)</span>
                                 <span class="text-2xl font-black text-white">33%</span>
                             </div>
                             <div class="h-[6px] w-full bg-white/5 rounded-full overflow-hidden">
@@ -248,60 +319,60 @@
 
         <!-- Career Experience -->
         <section id="engineering" class="mb-32">
-            <div class="flex items-center gap-6 mb-16">
+            <div class="flex items-center gap-6 mb-16 reveal">
                 <h2 class="text-4xl font-black uppercase tracking-tighter italic text-white">Career Deployment</h2>
                 <div class="h-[1px] flex-1 bg-white/5"></div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- PT Agrindo -->
-                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo">
+                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo reveal">
                     <div class="flex justify-between items-start mb-6 font-mono">
-                        <div class="px-2 py-1 text-[10px] uppercase rounded border bg-blue-500/10 text-blue-500 border-blue-500/20">Apr 2026 - Sekarang</div>
-                        <span class="text-[9px] uppercase tracking-widest text-slate-600">Full-time</span>
+                        <div class="px-3 py-1 text-xs uppercase rounded border bg-blue-500/10 text-blue-400 border-blue-500/30 font-bold">Apr 2026 - Sekarang</div>
+                        <span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Full-time</span>
                     </div>
                     <h3 class="text-2xl font-bold uppercase tracking-tight group-hover:text-blue-500 transition-colors text-white">PT Agrindo</h3>
-                    <div class="font-mono text-xs mt-1 uppercase mb-6 text-blue-500 font-bold">Quality Assurance</div>
-                    <ul class="space-y-3 mb-8 text-sm text-slate-400">
+                    <div class="font-mono text-sm mt-1 uppercase mb-6 text-blue-400 font-bold">Quality Assurance</div>
+                    <ul class="space-y-3 mb-8 text-[15px] text-slate-400">
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Mendukung penerapan ISO 9001:2015, SNI, dan TKDN.</li>
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Monitoring 2-4 line produksi harian untuk memastikan output sesuai standar teknis.</li>
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Analisis akar masalah produk NG menggunakan metode RCA dan Seven Tools.</li>
                     </ul>
                 </div>
                 <!-- PT Kadelmindo -->
-                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo">
+                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo reveal">
                     <div class="flex justify-between items-start mb-6 font-mono">
-                        <div class="px-2 py-1 text-[10px] uppercase rounded border bg-blue-500/10 text-blue-500 border-blue-500/20">Nov 2025 - Mar 2026</div>
-                        <span class="text-[9px] uppercase tracking-widest text-slate-600">MDP Factory</span>
+                        <div class="px-3 py-1 text-xs uppercase rounded border bg-blue-500/10 text-blue-400 border-blue-500/30 font-bold">Nov 2025 - Mar 2026</div>
+                        <span class="text-xs uppercase tracking-widest text-slate-500 font-bold">MDP Factory</span>
                     </div>
                     <h3 class="text-2xl font-bold uppercase tracking-tight group-hover:text-blue-500 transition-colors text-white">PT Kadelmindo Saraya Mapan</h3>
-                    <div class="font-mono text-xs mt-1 uppercase mb-6 text-blue-500 font-bold">Management Development Program</div>
-                    <ul class="space-y-3 mb-8 text-sm text-slate-400">
+                    <div class="font-mono text-sm mt-1 uppercase mb-6 text-blue-400 font-bold">Management Development Program</div>
+                    <ul class="space-y-3 mb-8 text-[15px] text-slate-400">
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Analisis beban kerja (Manload Analysis) terhadap ±50 karyawan.</li>
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Identifikasi bottleneck dan optimasi proses packaging & delivery (21 ide improvement).</li>
                     </ul>
                 </div>
                 <!-- PT Sinar Semesta -->
-                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo">
+                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo reveal">
                     <div class="flex justify-between items-start mb-6 font-mono">
-                        <div class="px-2 py-1 text-[10px] uppercase rounded border bg-blue-500/10 text-blue-500 border-blue-500/20">Okt 2024 - Mar 2025</div>
-                        <span class="text-[9px] uppercase tracking-widest text-slate-600">Internship</span>
+                        <div class="px-3 py-1 text-xs uppercase rounded border bg-blue-500/10 text-blue-400 border-blue-500/30 font-bold">Okt 2024 - Mar 2025</div>
+                        <span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Internship</span>
                     </div>
                     <h3 class="text-2xl font-bold uppercase tracking-tight group-hover:text-blue-500 transition-colors text-white">PT Sinar Semesta</h3>
-                    <div class="font-mono text-xs mt-1 uppercase mb-6 text-blue-500 font-bold">Quality Control</div>
-                    <ul class="space-y-3 mb-8 text-sm text-slate-400">
+                    <div class="font-mono text-sm mt-1 uppercase mb-6 text-blue-400 font-bold">Quality Control</div>
+                    <ul class="space-y-3 mb-8 text-[15px] text-slate-400">
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Inspeksi harian 5.000+ unit komponen untuk menjaga integritas produk.</li>
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Deteksi dini 33% potensi defect sebelum masuk tahap assembly via SQC.</li>
                     </ul>
                 </div>
                 <!-- PT INKA -->
-                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo">
+                <div class="group p-8 rounded-2xl border bg-[#0e0e12]/50 border-white/5 hover:border-blue-500/30 transition-all card-neo reveal">
                     <div class="flex justify-between items-start mb-6 font-mono">
-                        <div class="px-2 py-1 text-[10px] uppercase rounded border bg-blue-500/10 text-blue-500 border-blue-500/20">Jul 2024 - Sep 2024</div>
-                        <span class="text-[9px] uppercase tracking-widest text-slate-600">Internship</span>
+                        <div class="px-3 py-1 text-xs uppercase rounded border bg-blue-500/10 text-blue-400 border-blue-500/30 font-bold">Jul 2024 - Sep 2024</div>
+                        <span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Internship</span>
                     </div>
                     <h3 class="text-2xl font-bold uppercase tracking-tight group-hover:text-blue-500 transition-colors text-white">PT INKA (Persero)</h3>
-                    <div class="font-mono text-xs mt-1 uppercase mb-6 text-blue-500 font-bold">Operational Process Control</div>
-                    <ul class="space-y-3 mb-8 text-sm text-slate-400">
+                    <div class="font-mono text-sm mt-1 uppercase mb-6 text-blue-400 font-bold">Operational Process Control</div>
+                    <ul class="space-y-3 mb-8 text-[15px] text-slate-400">
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Penurunan tingkat defect sidewall sebesar 19% via standarisasi parameter.</li>
                         <li><span class="text-blue-500 font-bold mr-2">↳</span>Memberikan 26 rekomendasi perbaikan teknis pada Welding Section.</li>
                     </ul>
@@ -311,43 +382,43 @@
 
         <!-- Leadership & Organization -->
         <section id="leadership" class="mb-32">
-            <div class="flex items-center gap-6 mb-16">
+            <div class="flex items-center gap-6 mb-16 reveal">
                 <div class="h-[1px] flex-1 bg-white/5"></div>
                 <h2 class="text-4xl font-black uppercase tracking-tighter italic text-white text-right">Leadership Log</h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="p-8 rounded-3xl border bg-white/[0.02] border-white/5 hover:bg-white/[0.04] transition-all card-neo">
+                <div class="p-8 rounded-3xl border bg-white/[0.02] border-white/5 hover:bg-white/[0.04] transition-all card-neo reveal">
                     <div class="flex justify-between items-center mb-6">
                         <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
                             <i data-lucide="users" class="w-6 h-6"></i>
                         </div>
-                        <div class="text-[10px] font-mono uppercase text-slate-500 tracking-widest">2023 - 2024</div>
+                        <div class="text-xs font-mono uppercase text-slate-400 tracking-widest font-bold">2023 - 2024</div>
                     </div>
                     <h3 class="text-xl font-bold uppercase text-white mb-1">Industrial Research Community</h3>
                     <div class="text-sm font-mono uppercase text-blue-400 mb-4 font-bold">Coordinator</div>
-                    <p class="text-sm text-slate-400 mb-6 italic border-l-2 border-slate-700 pl-4">
+                    <p class="text-[15px] text-slate-400 mb-6 italic border-l-2 border-slate-700 pl-4 leading-relaxed">
                         Mengkoordinasikan pelatihan riset, diskusi ilmiah, dan publikasi konten edukatif.
                     </p>
-                    <div class="space-y-3 text-[11px] uppercase tracking-tight text-slate-500">
-                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500 mt-0.5"></i> Kolaborasi strategis dengan 3 pembicara ahli industri.</div>
-                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500 mt-0.5"></i> Peningkatan literasi ilmiah melalui program komunitas berkelanjutan.</div>
+                    <div class="space-y-3 text-xs uppercase tracking-tight text-slate-300 font-medium">
+                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i> Kolaborasi strategis dengan 3 pembicara ahli industri.</div>
+                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i> Peningkatan literasi ilmiah melalui program komunitas berkelanjutan.</div>
                     </div>
                 </div>
-                <div class="p-8 rounded-3xl border bg-white/[0.02] border-white/5 hover:bg-white/[0.04] transition-all card-neo">
+                <div class="p-8 rounded-3xl border bg-white/[0.02] border-white/5 hover:bg-white/[0.04] transition-all card-neo reveal">
                     <div class="flex justify-between items-center mb-6">
                         <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
                             <i data-lucide="rocket" class="w-6 h-6"></i>
                         </div>
-                        <div class="text-[10px] font-mono uppercase text-slate-500 tracking-widest">2022 - 2023</div>
+                        <div class="text-xs font-mono uppercase text-slate-400 tracking-widest font-bold">2022 - 2023</div>
                     </div>
                     <h3 class="text-xl font-bold uppercase text-white mb-1">Keluarga Mahasiswa Teknik Industri</h3>
                     <div class="text-sm font-mono uppercase text-blue-400 mb-4 font-bold">Staff Ilmu Pengetahuan & Teknologi</div>
-                    <p class="text-sm text-slate-400 mb-6 italic border-l-2 border-slate-700 pl-4">
+                    <p class="text-[15px] text-slate-400 mb-6 italic border-l-2 border-slate-700 pl-4 leading-relaxed">
                         Integrasi program edukatif dan pengembangan kemitraan industri eksternal.
                     </p>
-                    <div class="space-y-3 text-[11px] uppercase tracking-tight text-slate-500">
-                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500 mt-0.5"></i> Kerjasama strategis dengan lebih dari 10 perusahaan manufaktur.</div>
-                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500 mt-0.5"></i> Kolaborasi lintas divisi untuk program pengembangan soft-skill.</div>
+                    <div class="space-y-3 text-xs uppercase tracking-tight text-slate-300 font-medium">
+                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i> Kerjasama strategis dengan lebih dari 10 perusahaan manufaktur.</div>
+                        <div class="flex gap-3 items-start"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i> Kolaborasi lintas divisi untuk program pengembangan soft-skill.</div>
                     </div>
                 </div>
             </div>
@@ -355,52 +426,52 @@
 
         <!-- Skill Matrix -->
         <section id="skills" class="mb-32">
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 items-start reveal">
                 <div class="lg:col-span-1">
                     <h2 class="text-4xl font-black uppercase italic text-white">Skill Matrix</h2>
-                    <div class="mt-6 p-5 rounded-2xl border bg-emerald-500/5 border-emerald-500/10">
-                        <div class="flex items-center gap-2 text-emerald-600 mb-2">
+                    <div class="mt-6 p-5 rounded-2xl border bg-emerald-500/5 border-emerald-500/20">
+                        <div class="flex items-center gap-2 text-emerald-500 mb-2">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            <span class="text-[10px] font-mono uppercase font-bold tracking-widest">Certified</span>
+                            <span class="text-xs font-mono uppercase font-bold tracking-widest">Certified</span>
                         </div>
-                        <div class="text-xs font-bold text-white uppercase">BNSP SCM - Pengelolaan Produksi</div>
-                        <div class="text-[9px] font-mono mt-1 uppercase text-slate-500">Valid 2026-2029</div>
+                        <div class="text-sm font-bold text-white uppercase">BNSP SCM - Pengelolaan Produksi</div>
+                        <div class="text-[11px] font-mono mt-1 uppercase text-slate-400 font-bold">Valid 2026-2029</div>
                     </div>
                 </div>
                 <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-8">
                     <div class="space-y-6">
-                        <div class="font-mono text-[10px] uppercase text-blue-500 flex items-center gap-2">
+                        <div class="font-mono text-xs uppercase text-blue-400 flex items-center gap-2 font-bold">
                             <i data-lucide="cpu" class="w-4 h-4"></i> Operasional
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Production Monitoring</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">PPIC Fundamental</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Lean Manufacturing</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Kaizen</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Manload Analysis</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Production Monitoring</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">PPIC Fundamental</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Lean Manufacturing</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Kaizen</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Manload Analysis</span>
                         </div>
                     </div>
                     <div class="space-y-6">
-                        <div class="font-mono text-[10px] uppercase text-purple-500 flex items-center gap-2">
+                        <div class="font-mono text-xs uppercase text-purple-400 flex items-center gap-2 font-bold">
                             <i data-lucide="microscope" class="w-4 h-4"></i> Quality
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">ISO 9001:2015</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">SNI & TKDN</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Seven Tools & RCA</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">SQC & FMEA</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">OEE Analysis</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">ISO 9001:2015</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">SNI & TKDN</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Seven Tools & RCA</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">SQC & FMEA</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">OEE Analysis</span>
                         </div>
                     </div>
                     <div class="space-y-6">
-                        <div class="font-mono text-[10px] uppercase text-amber-500 flex items-center gap-2">
+                        <div class="font-mono text-xs uppercase text-amber-400 flex items-center gap-2 font-bold">
                             <i data-lucide="database" class="w-4 h-4"></i> Tools
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Advanced MS Excel</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">SAP System</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">Data Analysis</span>
-                            <span class="px-2 py-1 border border-white/5 rounded-lg text-[10px] bg-white/5">AutoCAD</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Advanced MS Excel</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">SAP System</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">Data Analysis</span>
+                            <span class="px-2.5 py-1.5 border border-white/10 rounded-lg text-xs bg-white/5 font-medium text-slate-300">AutoCAD</span>
                         </div>
                     </div>
                 </div>
@@ -408,33 +479,33 @@
         </section>
 
         <!-- Achievements -->
-        <section class="mb-32">
+        <section class="mb-32 reveal">
             <div class="p-12 rounded-[3rem] border border-white/5 bg-gradient-to-br from-blue-600/10 to-transparent card-neo">
                 <h2 class="text-3xl font-black uppercase mb-12 tracking-tight flex items-center gap-4 text-white">
                     <i data-lucide="award" class="text-amber-500"></i> Honors & Achievements
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-amber-500/30 transition-all card-neo">
+                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-amber-500/30 transition-all card-neo reveal">
                         <i data-lucide="award" class="w-8 h-8 text-amber-500 mx-auto mb-4"></i>
-                        <h4 class="font-bold text-sm uppercase text-white mb-2">Juara 1 - Most Valuable Product</h4>
-                        <div class="text-[10px] font-mono uppercase text-blue-500 mb-2">Industrial Kreatif UMS 2024</div>
+                        <h4 class="font-bold text-base uppercase text-white mb-2">Juara 1 - Most Valuable Product</h4>
+                        <div class="text-xs font-mono uppercase text-blue-400 mb-2 font-bold">Industrial Kreatif UMS 2024</div>
                     </div>
-                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-blue-500/30 transition-all card-neo">
+                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-blue-500/30 transition-all card-neo reveal">
                         <i data-lucide="medal" class="w-8 h-8 text-blue-400 mx-auto mb-4"></i>
-                        <h4 class="font-bold text-sm uppercase text-white mb-2">Finalis Desain Nasional</h4>
-                        <div class="text-[10px] font-mono uppercase text-blue-500 mb-2">Industrial National Design Competitions</div>
+                        <h4 class="font-bold text-base uppercase text-white mb-2">Finalis Desain Nasional</h4>
+                        <div class="text-xs font-mono uppercase text-blue-400 mb-2 font-bold">Industrial National Design Competitions</div>
                     </div>
-                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-emerald-500/30 transition-all card-neo">
+                    <div class="p-8 rounded-2xl border border-white/5 bg-[#050507] text-center hover:border-emerald-500/30 transition-all card-neo reveal">
                         <i data-lucide="trending-up" class="w-8 h-8 text-emerald-400 mx-auto mb-4"></i>
-                        <h4 class="font-bold text-sm uppercase text-white mb-2">Wirausaha Merdeka</h4>
-                        <div class="text-[10px] font-mono uppercase text-blue-500 mb-2">Lolos Pendanaan Kampus Merdeka</div>
+                        <h4 class="font-bold text-base uppercase text-white mb-2">Wirausaha Merdeka</h4>
+                        <div class="text-xs font-mono uppercase text-blue-400 mb-2 font-bold">Lolos Pendanaan Kampus Merdeka</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="collab" class="mb-32 scroll-mt-24">
+        <section id="collab" class="mb-32 scroll-mt-24 reveal">
             <div class="max-w-4xl mx-auto p-10 rounded-[2rem] border bg-[#0e0e12] border-white/5 shadow-2xl relative overflow-hidden card-neo">
                 <div class="absolute top-0 right-0 p-8 opacity-10">
                     <i data-lucide="send" class="w-24 h-24 text-blue-500"></i>
@@ -443,19 +514,19 @@
                 <form onsubmit="sendWhatsApp(event)" class="space-y-6 relative z-10">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="text-[9px] font-mono uppercase text-blue-500 block mb-2 tracking-widest font-bold">Nama Lengkap</label>
-                            <input id="name" required type="text" placeholder="Masukkan nama Anda" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-xs outline-none focus:border-blue-500 text-white transition-all">
+                            <label class="text-xs font-mono uppercase text-blue-400 block mb-2 tracking-widest font-bold">Nama Lengkap</label>
+                            <input id="name" required type="text" placeholder="Masukkan nama Anda" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-blue-500 text-white transition-all">
                         </div>
                         <div>
-                            <label class="text-[9px] font-mono uppercase text-blue-500 block mb-2 tracking-widest font-bold">Perusahaan / Instansi</label>
-                            <input id="company" required type="text" placeholder="Nama organisasi" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-xs outline-none focus:border-blue-500 text-white transition-all">
+                            <label class="text-xs font-mono uppercase text-blue-400 block mb-2 tracking-widest font-bold">Perusahaan / Instansi</label>
+                            <input id="company" required type="text" placeholder="Nama organisasi" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-blue-500 text-white transition-all">
                         </div>
                     </div>
                     <div>
-                        <label class="text-[9px] font-mono uppercase text-blue-500 block mb-2 tracking-widest font-bold">Pesan Strategis</label>
-                        <textarea id="message" required rows="4" placeholder="Detail kolaborasi atau pertanyaan..." class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-xs outline-none focus:border-blue-500 text-white resize-none transition-all"></textarea>
+                        <label class="text-xs font-mono uppercase text-blue-400 block mb-2 tracking-widest font-bold">Pesan Strategis</label>
+                        <textarea id="message" required rows="4" placeholder="Detail kolaborasi atau pertanyaan..." class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-blue-500 text-white resize-none transition-all"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-blue-600 py-5 rounded-xl font-black uppercase tracking-[0.2em] text-[10px] text-white hover:bg-blue-500 transition-all flex items-center justify-center gap-3 shadow-lg shadow-blue-500/20">
+                    <button type="submit" class="w-full bg-blue-600 py-5 rounded-xl font-black uppercase tracking-[0.2em] text-xs text-white hover:bg-blue-500 transition-all flex items-center justify-center gap-3 shadow-lg shadow-blue-500/20">
                         Connect via WhatsApp <i data-lucide="message-square" class="w-4 h-4"></i>
                     </button>
                 </form>
@@ -466,31 +537,31 @@
     <footer class="p-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
             <div class="text-left">
-                <div class="text-3xl font-black italic uppercase text-white leading-none mb-2 text-center md:text-left">Ilhan Surya Fadhillah.</div>
-                <div class="text-[10px] font-mono text-blue-500 tracking-widest uppercase text-center md:text-left">Industrial Engineer // QA Specialist</div>
+                <div class="text-3xl font-black italic uppercase text-white leading-none mb-2 text-center md:text-left">Ilhan Surya Fadhillah</div>
+                <div class="text-xs font-mono text-blue-400 tracking-widest uppercase text-center md:text-left font-bold">Industrial Engineer // QA Specialist</div>
             </div>
             
             <!-- Tombol Footer dengan Warna & Animasi -->
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="https://www.linkedin.com/in/Ilhanfadhillah" target="_blank" 
-                   class="p-3 bg-[#0077B5]/10 rounded-lg border border-[#0077B5]/20 text-[#0077B5] hover:bg-[#0077B5] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-[#0077B5]/5">
+                   class="p-3 bg-[#0077B5]/10 rounded-lg border border-[#0077B5]/20 text-[#0077B5] hover:bg-[#0077B5] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group shadow-lg shadow-[#0077B5]/5">
                     <i data-lucide="linkedin" class="w-5 h-5"></i>
-                    <span class="text-[9px] font-mono uppercase font-bold">LinkedIn</span>
+                    <span class="text-xs font-mono uppercase font-bold">LinkedIn</span>
                 </a>
                 <a href="mailto:ilhanfadhillahh@gmail.com" 
-                   class="p-3 bg-red-500/10 rounded-lg border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-red-500/5">
+                   class="p-3 bg-red-500/10 rounded-lg border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group shadow-lg shadow-red-500/5">
                     <i data-lucide="mail" class="w-5 h-5"></i>
-                    <span class="text-[9px] font-mono uppercase font-bold">Email</span>
+                    <span class="text-xs font-mono uppercase font-bold">Email</span>
                 </a>
                 <a href="https://wa.me/6285648531884" target="_blank" 
-                   class="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500 hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-emerald-500/5">
+                   class="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500 hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group shadow-lg shadow-emerald-500/5">
                     <i data-lucide="message-circle" class="w-5 h-5"></i>
-                    <span class="text-[9px] font-mono uppercase font-bold">WhatsApp</span>
+                    <span class="text-xs font-mono uppercase font-bold">WhatsApp</span>
                 </a>
             </div>
 
             <div class="text-right">
-                <div class="text-[10px] font-mono text-slate-700 tracking-[0.5em] uppercase text-center md:text-right">© 2026 // SYSTEM_STABLE</div>
+                <div class="text-xs font-mono text-slate-500 tracking-[0.5em] uppercase text-center md:text-right font-bold">© 2026 // SYSTEM_STABLE</div>
             </div>
         </div>
     </footer>
@@ -505,6 +576,53 @@
             cursor.style.left = e.clientX + 'px';
             cursor.style.top = e.clientY + 'px';
         });
+
+        // Preloader Logic
+        window.onload = function() {
+            const preloader = document.getElementById('preloader');
+            const statusText = document.getElementById('loading-status');
+            const modules = ['core_ui', 'industrial_logic', 'quality_assurance', 'database_sync', 'system_ready'];
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    statusText.innerText = `Loading ${modules[4]}... 100%`;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.classList.add('fade-out');
+                        initScrollReveal(); // Start animations after preloader
+                    }, 500);
+                } else {
+                    const currentModule = modules[Math.floor((progress/100) * modules.length)];
+                    statusText.innerText = `Loading ${currentModule}... ${progress}%`;
+                }
+            }, 150);
+        };
+
+        // Scroll Reveal Implementation
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        // Optional: remove if you want them to stay visible after first scroll
+                        // entry.target.classList.remove('active'); 
+                    }
+                });
+            };
+
+            const revealObserver = new IntersectionObserver(revealCallback, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            reveals.forEach(el => revealObserver.observe(el));
+        }
 
         // Logika Perpindahan Tema
         function toggleTheme() {
